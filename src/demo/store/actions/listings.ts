@@ -72,6 +72,9 @@ export function createListingActions(set: SetState, get: GetState) {
 
     submitForReview(id: string) {
       const listing = ownListing(id)
+      if (!requireUser(get()).emailVerified) {
+        throw new DemoError("Confirm your email address before submitting a listing.", "forbidden")
+      }
       if (!listing.businessName || !listing.description || listing.funding.required.amountMinor <= 0) {
         throw new DemoError("Complete the business details and funding amount before submitting.")
       }
