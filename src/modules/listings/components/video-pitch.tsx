@@ -26,13 +26,6 @@ export function VideoPitchDialog({
   const [elapsed, setElapsed] = useState(0)
 
   useEffect(() => {
-    if (!open) {
-      setPlaying(false)
-      setElapsed(0)
-    }
-  }, [open])
-
-  useEffect(() => {
     if (!playing) return
     const timer = window.setInterval(() => {
       setElapsed((value) => {
@@ -46,10 +39,18 @@ export function VideoPitchDialog({
     return () => window.clearInterval(timer)
   }, [playing, duration])
 
+  function handleOpenChange(next: boolean) {
+    if (!next) {
+      setPlaying(false)
+      setElapsed(0)
+    }
+    onOpenChange(next)
+  }
+
   if (!listing.video) return null
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="overflow-hidden bg-ink p-0 text-ivory ring-white/10 sm:max-w-4xl" showCloseButton>
         <DialogTitle className="sr-only">{listing.businessName} video pitch</DialogTitle>
         <DialogDescription className="sr-only">The owner explains the business and the opportunity.</DialogDescription>

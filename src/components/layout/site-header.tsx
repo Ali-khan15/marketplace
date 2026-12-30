@@ -81,7 +81,7 @@ function HeaderFrame({ pathname }: { pathname: string }) {
           <BrowserOnly fallback={<div className="h-10 w-48" aria-hidden="true" />}>
             <SessionArea tone={tone} />
           </BrowserOnly>
-          <MobileNav tone={tone} pathname={pathname} />
+          <MobileNav tone={tone} />
         </div>
       </div>
     </header>
@@ -152,9 +152,9 @@ function SessionArea({ tone }: { tone: "dark" | "light" }) {
   )
 }
 
-function MobileNav({ tone, pathname }: { tone: "dark" | "light"; pathname: string }) {
+function MobileNav({ tone }: { tone: "dark" | "light" }) {
   const [open, setOpen] = useState(false)
-  useEffect(() => setOpen(false), [pathname])
+  const close = () => setOpen(false)
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -177,6 +177,7 @@ function MobileNav({ tone, pathname }: { tone: "dark" | "light"; pathname: strin
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={close}
                 className="rounded-lg px-3 py-3.5 text-base font-medium text-ink hover:bg-sand"
               >
                 {item.label}
@@ -185,10 +186,10 @@ function MobileNav({ tone, pathname }: { tone: "dark" | "light"; pathname: strin
           )}
         </nav>
         <div className="mt-auto flex flex-col gap-2 border-t p-6">
-          <Link href="/listings/new" className={buttonVariants({ variant: "default" })}>
+          <Link href="/listings/new" onClick={close} className={buttonVariants({ variant: "default" })}>
             List your business
           </Link>
-          <Link href="/discover" className={buttonVariants({ variant: "outline" })}>
+          <Link href="/discover" onClick={close} className={buttonVariants({ variant: "outline" })}>
             Explore opportunities
           </Link>
         </div>

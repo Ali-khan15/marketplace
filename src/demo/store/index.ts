@@ -32,7 +32,7 @@ export type DemoActions = ReturnType<typeof createActions>
 export type DemoStore = DemoData & { actions: DemoActions }
 
 const STORAGE_KEY = "publically-demo"
-const STORAGE_VERSION = 1
+const STORAGE_VERSION = 2
 
 export const useDemoStore = create<DemoStore>()(
   persist(
